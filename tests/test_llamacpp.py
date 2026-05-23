@@ -9,11 +9,11 @@ def test_runner_raises_clear_error_when_binary_missing(tmp_path):
     fake_gguf = tmp_path / "x.gguf"
     fake_gguf.write_bytes(b"GGUF")
     runner = LlamaCppRunner(
-        model_path=fake_gguf, llama_cli="/nonexistent/llama-cli"
+        model_path=fake_gguf, llama_cli="/nonexistent/llama-completion"
     )
     with pytest.raises(FileNotFoundError) as exc:
         runner.run("hi", max_tokens=4)
-    assert "llama-cli" in str(exc.value)
+    assert "llama-completion" in str(exc.value)
     assert "README" in str(exc.value)
 
 

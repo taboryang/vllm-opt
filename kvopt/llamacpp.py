@@ -52,7 +52,7 @@ class LlamaCppRunner:
     def __init__(
         self,
         model_path: str | Path,
-        llama_cli: str = "llama-cli",
+        llama_cli: str = "llama-completion",
         base_flags: dict | None = None,
     ) -> None:
         self.model_path = Path(model_path)
@@ -65,7 +65,7 @@ class LlamaCppRunner:
         )
         if resolved is None:
             raise FileNotFoundError(
-                f"llama-cli not found at {self.llama_cli!r}. "
+                f"llama-completion not found at {self.llama_cli!r}. "
                 "Build llama.cpp from source with Metal — see README setup steps."
             )
         return resolved
@@ -90,6 +90,7 @@ class LlamaCppRunner:
         t0 = time.perf_counter()
         proc = subprocess.run(
             cmd,
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
