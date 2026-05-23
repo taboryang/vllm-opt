@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Local model + binary artifacts — too large for git
+models/
+*.gguf
+data/prompts/cached/
+
+# Jupyter outputs we don't want versioned (we re-run to regenerate)
+# Leave notebooks tracked, but ignore output-only artifacts
